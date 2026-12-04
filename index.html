@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор розничных цен — ООО «Торгсервис 54»</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card no-print">
+            <h2>Расчёт розничной цены</h2>
+            <div class="form-group">
+                <label>Наименование товара:</label>
+                <input type="text" id="productName" value="Масло подсолнечное «Золотая семечка» 1л">
+            </div>
+            <div class="form-group">
+                <label>Артикул / Код товара:</label>
+                <input type="text" id="article" value="4607012345678">
+            </div>
+            <div class="form-group">
+                <label>Закупочная цена без НДС (руб.):</label>
+                <input type="number" id="buyPrice" value="95.00" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Торговая наценка (%):</label>
+                <input type="number" id="markup" value="15" step="0.5">
+            </div>
+            <div class="form-group">
+                <label>Ставка НДС:</label>
+                <select id="vat">
+                    <option value="10" selected>10% (Продовольственные товары)</option>
+                    <option value="20">20% (Базовая ставка)</option>
+                    <option value="0">Без НДС (0%)</option>
+                </select>
+            </div>
+            <button onclick="calculatePrice()">Рассчитать и сформировать ценник</button>
+
+            <div class="results">
+                <p>Сумма наценки: <strong id="resMarkup">14.25 руб.</strong></p>
+                <p>Сумма НДС: <strong id="resVat">10.93 руб.</strong></p>
+                <p>Итоговая розничная цена: <strong id="resTotal">120.18 руб.</strong></p>
+                <p>Валовая маржа: <strong id="resMargin">11.86 %</strong></p>
+            </div>
+        </div>
+
+        <div class="card print-area">
+            <h2 class="no-print">Предпросмотр ценника</h2>
+            <div class="price-tag">
+                <div class="tag-header">ООО «Торгсервис 54»</div>
+                <div class="tag-title" id="tagTitle">Масло подсолнечное «Золотая семечка» 1л</div>
+                <div class="tag-price" id="tagPrice">120.18 ₽</div>
+                <div style="font-size: 12px;">Цена за 1 шт. (с учётом НДС)</div>
+                <div class="tag-footer">
+                    <span id="tagArt">Арт: 4607012345678</span>
+                    <span id="tagDate">Дата: 26.11.2026</span>
+                </div>
+            </div>
+            <button class="btn-print no-print" onclick="window.print()">Печать ценника</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
